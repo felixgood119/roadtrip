@@ -1,6 +1,6 @@
 // 오프라인 열람용: 온라인이면 최신본을 받아 캐시에 덮어쓰고, 오프라인이면 캐시로 응답 (같은 출처 GET 만)
-const CACHE = 'roadtrip-v2';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon.png'];
+const CACHE = 'roadtrip-v3';
+const SHELL = ['./', 'index.html', 'sf.html', 'manifest.webmanifest', 'icon.svg', 'icon.png'];   // sf.html = 보관된 여행
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => Promise.all(SHELL.map(u => c.add(new Request(u, {cache: 'no-cache'})).catch(() => {})))).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

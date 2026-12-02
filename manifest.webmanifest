@@ -1,6 +1,6 @@
 {
-  "name": "우리 가족 크리스마스 로드트립",
-  "short_name": "로드트립",
+  "name": "우리 가족 여행",
+  "short_name": "가족 여행",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
